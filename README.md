@@ -17,6 +17,6 @@ Symbol names and characters: https://github.com/MoOx/sf-symbols-svg. Runtime: Ne
 Font unpacking uses 7-Zip compiled to WebAssembly (7z-wasm, https://github.com/use-strict/7z-wasm; 7-Zip license: https://7-zip.org/license.txt).
 
 ## Preview
-<img src="ССЫЛКА" alt="Main window" width="800">
-<img src="ССЫЛКА" alt="Main window" width="800">
-<img src="ССЫЛКА" alt="Main window" width="800">
+<img src="Preview.png" alt="Main window" width="800">
+<img src="SF-Symbols-Browser_DACCtk1P49.gif" alt="Main window" width="800">
+<img src="SF-Symbols-Browser_GrAGy01BlQ.gif" alt="Main window" width="800">
