@@ -1,4 +1,5 @@
 <img src="Logo.png" alt="Main window" width="500">
+
 ## SF Symbols Browser for Windows
 
 Made by ProtogenLAP and Claude. Unofficial browser for Apple's SF Symbols. Search by name or meaning (`zoom`, `find`, `delete`), copy names, symbols and SwiftUI code, export PNG.
