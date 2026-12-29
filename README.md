@@ -18,3 +18,5 @@ Font unpacking uses 7-Zip compiled to WebAssembly (7z-wasm, https://github.com/u
 
 ## Preview
 <img src="ССЫЛКА" alt="Main window" width="800">
+<img src="ССЫЛКА" alt="Main window" width="800">
+<img src="ССЫЛКА" alt="Main window" width="800">
