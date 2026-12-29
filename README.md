@@ -22,3 +22,5 @@ Not affiliated with Apple. No Apple fonts or glyph artwork are included. SF Symb
 Symbol names and characters: https://github.com/MoOx/sf-symbols-svg. Runtime: Neutralinojs (MIT).
 
 Font unpacking uses 7-Zip compiled to WebAssembly (7z-wasm, https://github.com/use-strict/7z-wasm; 7-Zip license: https://7-zip.org/license.txt).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
