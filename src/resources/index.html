@@ -82,6 +82,7 @@ body{transition:grid-template-columns .28s cubic-bezier(.2,.8,.2,1)}nav,aside,ma
 #btn{background:var(--acc);color:#fff;border-radius:6px;padding:5px 16px;font-weight:500}
 #load.busy #drop{pointer-events:none}#load.busy #btn{width:22px;height:22px;padding:0;font-size:0;background:none;border:3px solid #6b5ce755;border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
 #load.busy #hint{font-size:0}#load.busy #hint::after{content:"Unpacking…";font-size:13px}@keyframes spin{to{rotate:360deg}}
+#cv{width:200px;height:200px}#cv[hidden]{display:none}
 </style>
 <div id="load"><h1>Add Font File</h1><p>Choose <b>SF-Pro.dmg</b> or drop it here. You only need to do this once.<br>Get it from developer.apple.com/fonts</p>
 <label id="drop"><svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 9V4a2 2 0 012-2h8l6 6v16a2 2 0 01-2 2h-7M14 2v7h7"/><circle cx="6.5" cy="19" r="5.5" fill="currentColor" stroke="none"/><path d="M6.500 22v-6M4 18.500L6.500 16 9 18.500" stroke="var(--bg)" stroke-width="1.6"/></svg>
@@ -93,7 +94,7 @@ body{transition:grid-template-columns .28s cubic-bezier(.2,.8,.2,1)}nav,aside,ma
 <label>Size<input type="range" id="s" min="18" max="48" value="32"></label>
 <button id="rf" hidden></button><div id="search"><i id="mag"></i><input id="q" placeholder="Search" spellcheck="false"><button id="clear">✕</button></div><button id="tr" class="tg" title="Hide or show inspector"></button></header>
 <main id="m"><div id="space"></div></main>
-<aside><div id="big" class="g"><span id="glyph"></span></div><h3>Animation</h3><div id="fx"></div><div id="sw"></div><h2 id="nm"></h2><p id="orig"></p><p id="cp"></p>
+<aside><div id="big" class="g"><span id="glyph"></span></div><div id="sw"></div><h2 id="nm"></h2><p id="orig"></p><p id="cp"></p>
 <button data-a="name">Copy Name</button><button data-a="char">Copy Symbol</button><button data-a="swift">Copy SwiftUI Code</button><button data-a="code">Copy Code Point</button><button data-a="png">Export PNG</button><button data-a="fav" id="fav"></button></aside>
 <div id="toast"></div>
 <script src="__neutralino_globals.js"></script><script src="neutralino.js"></script><script src="7zz.umd.js"></script>
@@ -178,21 +179,13 @@ function draw(){const m=$('m'),k=cols(),w=($('m').clientWidth-12)/k,from=Math.ma
  for(let p=from*k;p<Math.min(list.length,to*k);p++){const i=list[p];
   h+=`<button class="c${i==sel?' on':''}" data-i="${i}" title="${D[i][0]}" style="left:${12+p%k*w}px;top:${12+Math.floor(p/k)*124}px;width:${w-12}px"><i class="g" style="font-size:${$('s').value}px;font-weight:${$('w').value}">${ch(i)}</i><span>${pretty(D[i][0])}</span></button>`}
  $('space').innerHTML=h}
-const FX={Bounce:[[{transform:'none'},{transform:'scale(.85)',offset:.15},{transform:'scale(1.18) translateY(-10%)',offset:.45},{transform:'scale(.96)',offset:.75},{transform:'none'}],900],
-Pulse:[[{opacity:1},{opacity:.3},{opacity:1}],1400],Scale:[[{transform:'scale(1)'},{transform:'scale(1.25)',offset:.3},{transform:'scale(1.25)',offset:.7},{transform:'scale(1)'}],1400],
-Wiggle:[[0,-14,12,-9,6,-3,0,0].map(a=>({transform:`rotate(${a}deg)`})),1200],Rotate:[[{transform:'rotate(0)'},{transform:'rotate(360deg)'}],1600],
-Breathe:[[{transform:'scale(1)',opacity:1},{transform:'scale(1.14)',opacity:.6},{transform:'scale(1)',opacity:1}],2200],
-Appear:[[{transform:'scale(.3)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.3},{transform:'none',opacity:1,offset:.7},{transform:'scale(.3)',opacity:0}],1800]};
-let fx='';
-function play(){const e=$('glyph');e.getAnimations().forEach(a=>a.cancel());if(fx)e.animate(FX[fx][0],{duration:FX[fx][1],iterations:Infinity,easing:'ease-in-out'})}
-Object.keys(FX).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{fx=fx==k?'':k;[...$('fx').children].forEach(x=>x.classList.toggle('on',x.textContent==fx));play()};$('fx').append(b)});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const anim=(e,k,d)=>{if(!calm)e.animate(k,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)'})};
 let shown=-1;
 function motion(){anim($('space'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],280)}
 document.body.addEventListener('transitionend',e=>{if(e.target==document.body)draw()});
 function show(i){if(i!==shown){shown=i;anim($('big'),[{opacity:.3,transform:'scale(.95)'},{opacity:1,transform:'none'}],240)}sel=i;const[n,c]=D[i];$('glyph').textContent=c;$('big').style.fontWeight=$('w').value;$('nm').textContent=pretty(n);$('orig').textContent=n;
- $('cp').textContent='U+'+c.codePointAt(0).toString(16).toUpperCase();$('fav').textContent=favs.has(n)?'Remove from Favorites':'Add to Favorites';draw();play()}
+ $('cp').textContent='U+'+c.codePointAt(0).toString(16).toUpperCase();$('fav').textContent=favs.has(n)?'Remove from Favorites':'Add to Favorites';draw()}
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1500)}
 function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy failed'))}
 function png(){const[n,c]=D[sel],cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=1024;
@@ -202,7 +195,7 @@ function png(){const[n,c]=D[sel],cv=document.createElement('canvas'),x=cv.getCon
  x.fillText(c,512-(b.actualBoundingBoxRight-b.actualBoundingBoxLeft)/2,512+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2);
  const a=document.createElement('a');a.download=n+'.png';a.href=cv.toDataURL();a.click()}
 document.querySelector('aside').onclick=e=>{const a=e.target.dataset.a,[n,c]=D[sel];
- if(a=='name')copy(n);if(a=='char')copy(c);if(a=='swift')copy(`Image(systemName: "${n}")`+(fx?`\n    .symbolEffect(.${fx.toLowerCase()}${fx=='Scale'?'.up':''})`:''));if(a=='code')copy($('cp').textContent);if(a=='png')png();
+ if(a=='name')copy(n);if(a=='char')copy(c);if(a=='swift')copy(`Image(systemName: "${n}")`);if(a=='code')copy($('cp').textContent);if(a=='png')png();
  if(a=='fav'){favs.has(n)?favs.delete(n):favs.add(n);store.set([...favs]);cat=='*'&&filter();show(sel)}};
 const G=n=>(D.find(x=>x[0]==n)||[,''])[1];
 C.forEach(([t,ic,r])=>{const b=document.createElement('button');b.innerHTML=`<i>${G(ic)}</i>${t}`;if(!r)b.className='on';b.onclick=()=>{cat=r;document.querySelector('nav .on').className='';b.className='on';filter()};$('cats').append(b)});
