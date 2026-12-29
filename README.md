@@ -1,4 +1,4 @@
-<img src="Logo.png" alt="Main window" width="500">
+<img src="Logo.png" alt="Main window" width="800">
 
 ## SF Symbols Browser for Windows
 
