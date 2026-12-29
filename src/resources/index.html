@@ -76,8 +76,16 @@ body{transition:grid-template-columns .28s cubic-bezier(.2,.8,.2,1)}nav,aside,ma
 #toast{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);transform:translateY(12px)}#toast[style*="opacity: 1"]{transform:none}
 #lights button:active{filter:brightness(.8);transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#load{align-content:center}#load h1{font-size:28px}#load p{line-height:1.5}#err:empty{display:none}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(420px,90vw);height:160px;margin-top:6px;border:2px dashed #6b5ce7;border-radius:10px;background:#6b5ce71a;cursor:pointer;transition:background-color .2s,transform .2s}
+#drop:hover,#load.over #drop{background:#6b5ce733}#load.over #drop{transform:scale(1.03)}
+#btn{background:var(--acc);color:#fff;border-radius:6px;padding:5px 16px;font-weight:500}
+#load.busy #drop{pointer-events:none}#load.busy #btn{width:22px;height:22px;padding:0;font-size:0;background:none;border:3px solid #6b5ce755;border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
+#load.busy #hint{font-size:0}#load.busy #hint::after{content:"Unpacking…";font-size:13px}@keyframes spin{to{rotate:360deg}}
 </style>
-<div id="load"><h1>Add the SF Pro font</h1><p>Choose <b>SF-Pro.dmg</b> or drop it here. You only need to do this once.<br>Get it from developer.apple.com/fonts</p><input type="file" id="file" accept=".dmg,.ttf,.otf"><p id="err"></p></div>
+<div id="load"><h1>Add Font File</h1><p>Choose <b>SF-Pro.dmg</b> or drop it here. You only need to do this once.<br>Get it from developer.apple.com/fonts</p>
+<label id="drop"><svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 9V4a2 2 0 012-2h8l6 6v16a2 2 0 01-2 2h-7M14 2v7h7"/><circle cx="6.5" cy="19" r="5.5" fill="currentColor" stroke="none"/><path d="M6.500 22v-6M4 18.500L6.500 16 9 18.500" stroke="var(--bg)" stroke-width="1.6"/></svg>
+<span id="hint">Drop your file here or just</span><b id="btn">Choose File</b><input type="file" id="file" accept=".dmg,.ttf,.otf" hidden></label><p id="err"></p></div>
 <nav><div id="lights"><button id="x" title="Close"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><button id="mn" title="Minimize"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 6h7"/></svg></button><button id="mx" title="Zoom"><svg viewBox="0 0 12 12" width="12" height="12"><path class="f" d="M3 3h4.5L3 7.500zM9 9H4.500L9 4.500z"/></svg></button><span id="drag"></span></div><h3>Categories</h3><div id="cats"></div><p id="by">Made by ProtogenLAP and Claude</p></nav>
 <header><button id="tl" class="tg" title="Hide or show categories"></button><div id="title"><b>SF Symbols</b><span id="n"></span></div>
 <div id="v"><button class="on" data-v="">All</button><button data-v="o">Outline</button><button data-v="f">Fill</button></div>
@@ -247,7 +255,8 @@ async function findFont(bytes,name,depth=0){
 async function fromDmg(file){$('err').textContent='Unpacking the font, this can take a minute…';await new Promise(r=>setTimeout(r,50));
  wasm=wasm||await(await fetch('7zz.wasm')).arrayBuffer();
  const f=await findFont(new Uint8Array(await file.arrayBuffer()),'font.dmg');if(!f)throw 0;return f.slice().buffer}
-async function pick(file){if(!file)return;try{const buf=/\.dmg$/i.test(file.name)?await fromDmg(file):await file.arrayBuffer();await use(buf);$('err').textContent='';try{(await db()).transaction('f','readwrite').objectStore('f').put(buf,'font')}catch{}}catch{$('err').textContent='Could not get the font from this file. Use SF-Pro.dmg or SF-Pro.ttf.'}}
+async function pick(file){if(!file)return;$('load').classList.add('busy');$('err').textContent='';await new Promise(r=>setTimeout(r,60));try{const buf=/\.dmg$/i.test(file.name)?await fromDmg(file):await file.arrayBuffer();await use(buf);$('err').textContent='';try{(await db()).transaction('f','readwrite').objectStore('f').put(buf,'font')}catch{}}catch{$('err').textContent='Could not get the font from this file. Use SF-Pro.dmg or SF-Pro.ttf.'}finally{$('load').classList.remove('busy');$('file').value=''}}
+addEventListener('dragover',()=>$('load').classList.add('over'));addEventListener('dragleave',e=>{if(!e.relatedTarget)$('load').classList.remove('over')});addEventListener('drop',()=>$('load').classList.remove('over'));
 $('file').onchange=e=>pick(e.target.files[0]);ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();pick(e.dataTransfer.files[0])};
 $('rf').onclick=()=>{$('load').hidden=false;$('file').value=''};
 db().then(d=>{const r=d.transaction('f').objectStore('f').get('font');r.onsuccess=()=>r.result&&use(r.result)}).catch(()=>{});
