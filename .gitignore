@@ -1,0 +1,6 @@
+*.ttf
+*.otf
+*.dmg
+*.neu
+*.exe
+dist/
