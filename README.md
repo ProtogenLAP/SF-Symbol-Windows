@@ -28,3 +28,5 @@ Not affiliated with Apple. No Apple fonts are included. SF Symbols are licensed 
 Symbol names and characters: https://github.com/MoOx/sf-symbols-svg. Runtime: Neutralinojs (MIT).
 
 Font unpacking uses 7-Zip compiled to WebAssembly (7z-wasm, https://github.com/use-strict/7z-wasm; 7-Zip license: https://7-zip.org/license.txt).
+
+Free to use and modify. Selling this software is not allowed (MIT with Commons Clause).
