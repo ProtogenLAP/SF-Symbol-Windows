@@ -5,9 +5,8 @@
 Made by ProtogenLAP and Claude. Unofficial browser for Apple's SF Symbols. Search by name or meaning (`zoom`, `find`, `delete`), copy names, symbols and SwiftUI code, export PNG.
 
 ## Preview
-<img src="Preview.png" alt="Main window" width="800">
-<img src="SF-Symbols-Browser_DACCtk1P49.gif" alt="Demo 1" width="800">
-<img src="SF-Symbols-Browser_GrAGy01BlQ.gif" alt="Demo 2" width="800">
+<img src="iagmes/Preview1.png" alt="Main window" width="800">
+<img src="iagmes/Preview2.gif" alt="Demo 1" width="800">
 
 ## Install
 Get the latest version from [Releases](https://github.com/ProtogenLAP/SF-Symbol-Windows/releases):
